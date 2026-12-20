@@ -1,6 +1,8 @@
 """Turns a script into one audio track plus a timeline of who speaks when.
 
 Backends (pick with TTS_BACKEND or `--voice-backend`):
+  wavs    pre-made audio files, one per line (e.g. made with Qwen3-TTS on another machine): each line dict
+          carries a `wav` path. Leading/trailing silence is trimmed.
   kokoro  free, local, Apache 2.0, 54 preset voices (US/UK English plus a few other languages)
   tone    silent-ish test beeps, one pitch per character: for tests and previews, needs no model
 
@@ -57,6 +59,20 @@ def _qwen3(text: str, voice: dict) -> np.ndarray:
     raise RuntimeError("The Qwen3-TTS backend isn't wired yet. Use kokoro for now (see clipper/voice.py).")
 
 
+def load_wav(path: str | Path) -> np.ndarray:
+    """Any audio file -> mono float32 at SAMPLE_RATE, with edge silence trimmed (TTS adds padding)."""
+    import subprocess
+
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", str(SAMPLE_RATE), "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    audio = np.frombuffer(raw, np.float32).copy()
+    loud = np.flatnonzero(np.abs(audio) > 0.01)
+    if len(loud) == 0:
+        return audio
+    pad = int(SAMPLE_RATE * 0.06)
+    return audio[max(loud[0] - pad, 0): loud[-1] + pad]
+
+
 BACKENDS = {"kokoro": _kokoro, "tone": _tone, "qwen3": _qwen3}
 
 
@@ -83,15 +99,15 @@ def write_wav(path: Path, audio: np.ndarray) -> None:
 def synthesize(lines: list[dict], characters: dict[str, dict], out_wav: Path, backend: str = "kokoro") -> dict:
     """`lines` = [{speaker, text}]; `characters` maps id -> character config. Writes `out_wav` and returns
     {"sample_rate", "duration", "lines": [{speaker, text, start, end, words}]}."""
-    if backend not in BACKENDS:
+    if backend not in BACKENDS and backend != "wavs":
         raise ValueError(f"unknown voice backend '{backend}' (choose from {', '.join(BACKENDS)})")
-    speak = BACKENDS[backend]
+    speak = BACKENDS.get(backend)
     out_wav.parent.mkdir(parents=True, exist_ok=True)
     pieces, timeline = [np.zeros(int(SAMPLE_RATE * LEAD_IN), np.float32)], []
     t = LEAD_IN
     for line in lines:
         char = characters[line["speaker"]]
-        audio = speak(line["text"], char.get("voice", {}))
+        audio = load_wav(line["wav"]) if backend == "wavs" else speak(line["text"], char.get("voice", {}))
         dur = len(audio) / SAMPLE_RATE
         timeline.append({"speaker": line["speaker"], "text": line["text"], "start": round(t, 3),
                          "end": round(t + dur, 3), "words": word_times(line["text"], t, t + dur)})

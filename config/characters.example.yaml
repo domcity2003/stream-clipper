@@ -6,6 +6,9 @@
 # voice               -> read by clipper/voice.py (kokoro = a preset voice id; tone_hz = pitch of the silent test voice)
 # color / accessories -> used by the flat 2D test renderer, which draws a placeholder dog until real art exists
 # assets              -> real art/models for the Blender renderer (kept out of git under assets/)
+# Master still for the `stills` renderer (the reference two-shot; lives in assets/, outside git).
+master: assets/set/master.png
+
 host:
   id: host
   name: "Tito"
@@ -18,8 +21,19 @@ host:
   color: "#b98b5e"
   accessories: [glasses, vest]
   assets: {model: assets/characters/host.glb}
+  # stills renderer: 9:16 crop window [x0, y0, x1, y1] and jaw-drop ellipse [cx, cy, rx, ry, drop_px], in master-image pixels
+  stills: {crop: [0, 690, 520, 1614], mouth: [230, 965, 70, 28, 14]}
 
 guests:
+  - id: guest_ny
+    name: "Doberman"
+    species: doberman
+    look: "A Doberman in sunglasses on his head, a gold chain and a linen shirt"
+    personality: "New York fast-talker. Impatient, skeptical, asks the question everyone is thinking."
+    accent: "New York"
+    voice: {kokoro: am_adam, tone_hz: 135}
+    color: "#2a2a2a"
+    stills: {crop: [650, 520, 1152, 1412], mouth: [885, 845, 45, 18, 14]}
   - id: guest_gruff
     name: "Angus"
     species: terrier

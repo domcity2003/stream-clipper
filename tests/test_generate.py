@@ -131,3 +131,36 @@ def test_full_episode_renders_and_lands_in_review(tmp_path, monkeypatch):
     generate.make_episode("orig", topic="again", n_guests=1, seed=6, voice_backend="tone")
     urls = [r["url"] for r in db.rows("SELECT url FROM sources ORDER BY id")]
     assert len(urls) == 2 and urls[0] != urls[1]
+
+
+def test_wavs_backend_trims_silence_and_keeps_line_order(tmp_path):
+    import numpy as np
+
+    from clipper.voice import SAMPLE_RATE, synthesize, write_wav
+
+    def clip(name, seconds):
+        tone = 0.3 * np.sin(2 * np.pi * 200 * np.arange(int(SAMPLE_RATE * seconds)) / SAMPLE_RATE).astype(np.float32)
+        padded = np.concatenate([np.zeros(SAMPLE_RATE, np.float32), tone, np.zeros(SAMPLE_RATE, np.float32)])
+        write_wav(tmp_path / name, padded)
+        return str(tmp_path / name)
+
+    chars = {"host": {"id": "host"}, "g1": {"id": "g1"}}
+    lines = [{"speaker": "g1", "text": "one two", "wav": clip("01_G.wav", 1.0)},
+             {"speaker": "host", "text": "three", "wav": clip("02_T.wav", 2.0)}]
+    tl = synthesize(lines, chars, tmp_path / "out.wav", "wavs")
+    first, second = tl["lines"]
+    assert 1.0 < first["end"] - first["start"] < 1.3      # the padded silence was trimmed away
+    assert 2.0 < second["end"] - second["start"] < 2.3 and second["start"] > first["end"]
+
+
+def test_jaw_drop_moves_pixels_down_only_near_the_mouth():
+    import numpy as np
+
+    from clipper.render.stills import _jaw_drop
+
+    img = np.zeros((200, 200, 3), np.uint8)
+    img[100:110, 80:120] = 255                      # a bright band at the "jaw"
+    out = _jaw_drop(img, [100, 100, 20, 10, 12], 10.0)
+    assert img[111, 100, 0] == 0 and out[111, 100, 0] > 100   # the band's lower edge moved down
+    assert (out[:40] == 0).all() and (out[170:] == 0).all()
+    assert (_jaw_drop(img, [100, 100, 20, 10, 12], 0.1) == img).all()   # near-zero amount is a no-op

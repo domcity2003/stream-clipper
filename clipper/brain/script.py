@@ -16,7 +16,7 @@ from .. import llm
 
 log = logging.getLogger(__name__)
 
-MAX_LINE_WORDS = 32
+MAX_LINE_WORDS = 45
 
 # Always banned, on top of a campaign's own banned_claims. Prediction-market ads are only allowed when
 # framed as trading, and regulators are targeting win/risk-free claims.
@@ -28,7 +28,7 @@ DEFAULT_BANNED = [
 
 class ScriptLine(BaseModel):
     speaker: str = Field(description="a character id from the cast")
-    text: str = Field(description="what they say, plain words, max 30 words")
+    text: str = Field(description="what they say, plain words, max 45 words")
 
 
 class Script(BaseModel):
