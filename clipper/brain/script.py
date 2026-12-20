@@ -52,7 +52,12 @@ Cast (use these exact ids as `speaker`):
 
 Rules:
 - The host opens with the hook and closes the episode. Guests react in their own personality.
-- Mention that the episode is sponsored by {brand} once, out loud, in plain words (e.g. "this episode is sponsored by {brand}").
+- Sponsor read, in the style of a podcast host showing off a product he was paid to show but still agreed to show:
+  1. The host says plainly, out loud, that this is a paid sponsorship ("{brand} is sponsoring this episode, they're paying
+     us to show it"), and why he agreed (one honest reason he finds it interesting).
+  2. Then it is objective: say what the product actually does, one thing that is genuinely useful, and one honest
+     limitation or risk. A guest may push back or be skeptical. No hype, no hard sell, no "you NEED this".
+  3. End by telling people to check it out themselves, not to take the dogs' word for it.
 - Frame the product as trading or using a tool. Never promise or imply winnings, profit or safety.
 - NEVER use these words or ideas: {banned}.
 - Do NOT spell accents phonetically (no "ye" for "you", no dropped letters): the voice engine adds the accent.
@@ -86,8 +91,13 @@ def check(script: Script, cast_ids: set[str], banned: list[str], brand: str) -> 
         problems.append("the host must speak first")
     if hits := banned_hits(text, banned):
         problems.append(f"banned words: {', '.join(sorted(set(hits)))}")
-    if "sponsor" not in text.lower() or (brand and brand.lower() not in text.lower()):
+    low = text.lower()
+    if "sponsor" not in low or (brand and brand.lower() not in low):
         problems.append(f"no spoken sponsor disclosure naming {brand or 'the brand'}")
+    if not re.search(r"\b(paying|paid|pays)\b", low):
+        problems.append("the host never says the sponsor is paying for the spot")
+    if not re.search(r"\b(risk|catch|downside|limitation|not for everyone|drawback)\b", low):
+        problems.append("no honest limitation or risk mentioned")
     return problems
 
 
@@ -122,13 +132,14 @@ def fallback(brand: str, points: list[str], topic: str, cast: list[dict], show: 
     p1 = points[0] if points else f"{brand} is worth a look"
     p2 = points[1] if len(points) > 1 else p1
     lines = [
-        ("host", f"Welcome to {show}. Today: {topic or brand}, and yes, this episode is sponsored by {brand}."),
-        (g1["id"], f"Sponsored? I came here for the snacks. What is {brand}?"),
-        ("host", f"{p1}. That's it. That's the pitch."),
-        (g1["id"], "That sounds too simple. What's the catch?"),
-        ("host", f"No catch, but trading always carries risk, so do your homework. Also: {p2}."),
-        (g2["id"], "Fine. That is actually useful."),
-        ("host", f"Check out {brand} through the link, and see you next episode."),
+        ("host", f"Welcome to {show}. Today: {topic or brand}. Straight up, {brand} is sponsoring this episode, "
+                 f"they're paying us to show it."),
+        (g1["id"], f"Paying you? So why are we talking about {brand}?"),
+        ("host", f"Because I looked at it first and it's interesting. {p1}."),
+        (g1["id"], "Okay. But what's the catch?"),
+        ("host", f"Fair question. It's trading, so there's real risk, and it's not for everyone. On the plus side: {p2}."),
+        (g2["id"], "So useful, with a downside. I can respect that."),
+        ("host", f"Check {brand} out yourself and decide. Don't just take a dog's word for it."),
     ]
     return Script(title=f"{topic or brand} with the dogs"[:60], hook=f"Dogs explain {brand}"[:60],
                   lines=[ScriptLine(speaker=s, text=t) for s, t in lines])

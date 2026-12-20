@@ -38,7 +38,7 @@ drawn per episode and recently used guests are skipped while others remain, so a
 ## Safety rules the code enforces
 
 - Banned words (built-in list plus the brief's `banned_claims`): guaranteed, risk-free, bet, parlay, and so on.
-- The script must say the sponsor name and the word "sponsor" out loud.
+- The script must say, out loud, that the named sponsor is paying for the spot, and must include one honest limitation or risk (Rogan-style: clearly paid, still objective).
 - The disclosure text from the brief is burned into the video and put first in the caption.
 - If the campaign's own talking points break a rule, generation stops and says to fix the brief.
 You still need the platform's paid-partnership toggle on each post, and each brief must allow original AI videos.
