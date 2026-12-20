@@ -43,7 +43,10 @@ drawn per episode and recently used guests are skipped while others remain, so a
 - If the campaign's own talking points break a rule, generation stops and says to fix the brief.
 You still need the platform's paid-partnership toggle on each post, and each brief must allow original AI videos.
 
-## Next: real 3D
+## Look and next renderers
 
-`scene.json` already carries the cast, shots, audio timeline and loudness-driven timing. The Blender renderer will read
-it: rigged dog models from `assets/`, jaw bone driven by loudness, camera cuts from the shot list.
+Dom's reference image (photoreal bulldog host Tito and a Doberman guest, blue-curtain studio, 9:16 two-shot) is the style
+anchor. The plan is consistent AI stills (Gemini Nano Banana, edited from the reference) animated from the voice track with
+InfiniteTalk in ComfyUI, one mask per speaker. `scene.json` already carries the cast, shots and audio timeline for that.
+Not built yet: `render/comfyui.py` (send stills + audio to a local ComfyUI workflow) and `render/stills.py` (a no-GPU fallback
+that cuts between close-up stills with zooms). Photoreal dogs likely need TikTok's AI-generated label on every post.
