@@ -42,6 +42,8 @@ RAW_RETENTION_DAYS = int(os.getenv("RAW_RETENTION_DAYS", "3"))
 CAPTION_FONT = os.getenv("CAPTION_FONT", "/System/Library/Fonts/Supplemental/Arial Black.ttf")
 # Base URL where data/out is publicly reachable (needed only for Instagram publishing)
 PUBLIC_MEDIA_BASE_URL = os.getenv("PUBLIC_MEDIA_BASE_URL", "")
+# Original-episode path (config/characters.yaml): which text-to-speech engine voices the dogs
+TTS_BACKEND = os.getenv("TTS_BACKEND", "kokoro")  # kokoro | tone (silent test beeps)
 
 
 def load_yaml(name: str) -> dict:
@@ -78,6 +80,11 @@ def campaigns() -> list[dict]:
 
 def campaign(campaign_id: str | None) -> dict | None:
     return next((c for c in campaigns() if c["id"] == campaign_id), None) if campaign_id else None
+
+
+def characters() -> dict:
+    """The talkin_dogs cast: {"host": {...}, "guests": [{...}, ...]} from config/characters.yaml."""
+    return load_yaml("characters")
 
 
 def hashtags() -> dict:

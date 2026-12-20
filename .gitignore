@@ -20,3 +20,6 @@ config/campaigns.yaml
 node_modules/
 __pycache__/
 .DS_Store
+
+# original-episode art and 3D models (large, may be private)
+assets/

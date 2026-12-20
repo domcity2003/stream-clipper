@@ -23,3 +23,27 @@ campaigns:
         scale: 0.28                   # width as a fraction of the video
         opacity: 1.0
     accounts: [yt_main, tt_main, ig_main]
+
+  # An ORIGINAL campaign: no source video. `./clip generate example_original` writes, voices and renders
+  # a dog-podcast episode about the brand, then puts it in the review queue like any other clip.
+  - id: example_original
+    mode: original
+    marketplace: whop
+    creator: "Talkin Dogs"
+    brand: "ExampleMarkets"
+    niche: business_money
+    rate_per_1k_views: 2.00
+    brief:                            # copy from the campaign's brief; read the rules first
+      talking_points:
+        - "ExampleMarkets lets you trade on real-world events"
+        - "You can see the odds move live and exit any time"
+      banned_claims: ["guaranteed profit"]   # added to the built-in list (risk-free, can't lose, bet, parlay...)
+      disclosure: "#ad Sponsored by ExampleMarkets"
+    rules:
+      required_tags: ["@examplemarkets"]
+      required_hashtags: ["#ad"]
+      min_seconds: 20
+      max_seconds: 60
+      platforms: [tiktok, youtube, instagram]
+      notes: "Frame it as trading, never betting. No claims about winnings."
+    accounts: [yt_main, tt_main, ig_main]

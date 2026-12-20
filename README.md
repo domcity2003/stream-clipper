@@ -43,6 +43,11 @@ python -m pytest                 # 12 tests
 
 All commands: `./clip --help`. Copy `config/.env.example` to `.env` and the `*.example.yaml` files to their real names to configure keys and accounts. Neither `.env` nor the real configs are committed.
 
+## Original episodes
+
+Besides clipping, `./clip generate <campaign>` makes original dog-podcast episodes for sponsor campaigns (script, voices,
+render) and sends them to the same review queue. See [docs/GENERATE.md](docs/GENERATE.md).
+
 ## Rules the code follows
 
 - Official platform APIs only. There is no browser-automation posting.

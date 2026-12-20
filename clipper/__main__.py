@@ -36,6 +36,13 @@ def main(argv=None):
     s = sub.add_parser("provided", help="Queue a campaign's ready-made clips (files/links, or its inbox folder)")
     s.add_argument("campaign", help="campaign id from config/campaigns.yaml")
     s.add_argument("items", nargs="*", help="video files or links (default: data/inbox/<campaign>/)")
+    s = sub.add_parser("generate", help="Write, voice and render an original dog-podcast episode into the review queue")
+    s.add_argument("campaign", help="campaign id (needs `mode: original` in config/campaigns.yaml)")
+    s.add_argument("--topic", default="", help="what today's episode is about")
+    s.add_argument("--guests", type=int, help="number of guests, 1-3 (default: random)")
+    s.add_argument("--seed", type=int)
+    s.add_argument("--voice-backend", choices=["kokoro", "tone"], help="default: TTS_BACKEND, else kokoro")
+    s.add_argument("--script-only", action="store_true", help="just print the script, make no audio or video")
     sub.add_parser("discover", help="Look for new videos (campaigns + Twitch)")
     sub.add_parser("schedule", help="Give approved clips posting slots")
     sub.add_parser("publish", help="Publish posts that are due")
@@ -88,6 +95,16 @@ def main(argv=None):
         made = ingest(a.campaign, a.items or None)
         print(f"{len(made)} new clip(s) ready for review" if made else
               f"Nothing new. Drop the campaign's clips in {INBOX / a.campaign}/ or pass files/links.")
+    elif a.cmd == "generate":
+        from .generate import make_episode
+
+        res = make_episode(a.campaign, a.topic, a.guests, a.seed, a.voice_backend, script_only=a.script_only)
+        if a.script_only:
+            print(f"{res.title}\nHook: {res.hook}\n")
+            for ln in res.lines:
+                print(f"{ln.speaker}: {ln.text}")
+        else:
+            print(f"Episode ready for review: clip #{res}")
     elif a.cmd == "discover":
         from .discover import discover_all
 
