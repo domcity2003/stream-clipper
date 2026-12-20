@@ -12,6 +12,7 @@ from pathlib import Path
 import numpy as np
 
 from ..brain.signals import is_filler
+from .encode import video_encoder_args
 
 log = logging.getLogger(__name__)
 
@@ -105,7 +106,7 @@ def tighten(src: str, start: float, dur: float, words: list[dict], out: Path) ->
     script.write_text(graph)  # can be long (one trim per word run) → pass via file, not argv
     cmd = ["ffmpeg", "-y", "-v", "error", "-ss", f"{start:.3f}", "-t", f"{dur:.3f}", "-i", src,
            "-/filter_complex", str(script), "-map", "[v]", "-map", "[a]",
-           "-c:v", "h264_videotoolbox", "-b:v", "20M", "-c:a", "pcm_s16le", str(out)]
+           *video_encoder_args("20M", high_profile=False), "-c:a", "pcm_s16le", str(out)]
     subprocess.run(cmd, check=True)
     script.unlink(missing_ok=True)
 

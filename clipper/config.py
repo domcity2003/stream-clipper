@@ -1,6 +1,7 @@
 """Paths, settings and YAML config loading. Everything else imports from here."""
 
 import os
+import sys
 from pathlib import Path
 
 import yaml
@@ -39,7 +40,8 @@ CLIP_MAX_SEC = float(os.getenv("CLIP_MAX_SEC", "50"))  # raw length; jump cuts s
 # Hashtag bank used unless a campaign/streamer sets its own (config/hashtags.yaml → niches)
 DEFAULT_NICHE = os.getenv("DEFAULT_NICHE", "business_money")
 RAW_RETENTION_DAYS = int(os.getenv("RAW_RETENTION_DAYS", "3"))
-CAPTION_FONT = os.getenv("CAPTION_FONT", "/System/Library/Fonts/Supplemental/Arial Black.ttf")
+_DEFAULT_FONTS = {"win32": r"C:\Windows\Fonts\ariblk.ttf", "darwin": "/System/Library/Fonts/Supplemental/Arial Black.ttf"}
+CAPTION_FONT = os.getenv("CAPTION_FONT", _DEFAULT_FONTS.get(sys.platform, "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"))
 # Base URL where data/out is publicly reachable (needed only for Instagram publishing)
 PUBLIC_MEDIA_BASE_URL = os.getenv("PUBLIC_MEDIA_BASE_URL", "")
 # Original-episode path (config/characters.yaml): which text-to-speech engine voices the dogs

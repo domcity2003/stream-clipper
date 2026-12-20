@@ -8,7 +8,7 @@
 # assets              -> real art/models for the Blender renderer (kept out of git under assets/)
 host:
   id: host
-  name: "Host"                       # give him a name
+  name: "Tito"
   species: bulldog
   look: "A bulldog in clear smart glasses, a puffer vest and a fancy watch"
   personality: >

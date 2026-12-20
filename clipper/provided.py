@@ -20,6 +20,7 @@ from pathlib import Path
 from . import db
 from .brain.copywrite import write_copy
 from .config import DATA, DEFAULT_NICHE, OUT, campaign, campaigns
+from .render.encode import video_encoder_args
 from .fetch import is_local, media_duration, video_size
 from .transcribe import transcribe
 
@@ -75,7 +76,7 @@ def prepare(src: Path, out: Path, watermark: dict | None = None) -> Path:
         shutil.copy(src, out)  # already perfect: don't re-encode
         return out
     subprocess.run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", chain, "-map", "[v]", "-map", "0:a?",
-                    "-c:v", "h264_videotoolbox", "-b:v", "9M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
+                    *video_encoder_args(high_profile=False), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
                     "-movflags", "+faststart", str(out)], check=True)
     return out
 

@@ -17,6 +17,7 @@ import cv2
 import numpy as np
 
 from ..fetch import video_size
+from .encode import video_encoder_args
 from .captions import CaptionTrack, blend, hook_banner
 from .facetrack import track
 from .tighten import tighten as jump_cut
@@ -123,7 +124,7 @@ def render(src: str, start: float, end: float, out_path: Path, words: list[dict]
          "-ss", f"{start:.3f}", "-t", f"{dur:.3f}", "-i", src,
          "-map", "0:v", "-map", "1:a?",
          "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
-         "-c:v", "h264_videotoolbox", "-b:v", "9M", "-profile:v", "high", "-pix_fmt", "yuv420p",
+         *video_encoder_args(), "-pix_fmt", "yuv420p",
          "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
          "-movflags", "+faststart", "-shortest", str(tmp)],
         stdin=subprocess.PIPE,

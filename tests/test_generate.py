@@ -14,7 +14,7 @@ from clipper.render.scene import build_shots
 from clipper.voice import envelope, synthesize, word_times
 
 CHARS = {
-    "host": {"id": "host", "name": "Host", "voice": {"tone_hz": 110}, "color": "#b98b5e", "accessories": ["glasses"]},
+    "host": {"id": "host", "name": "Tito", "voice": {"tone_hz": 110}, "color": "#b98b5e", "accessories": ["glasses"]},
     "guests": [
         {"id": "g1", "name": "A", "personality": "gruff", "voice": {"tone_hz": 130}, "color": "#888888"},
         {"id": "g2", "name": "B", "personality": "sing-song", "voice": {"tone_hz": 150}, "color": "#e0b050"},
@@ -72,7 +72,7 @@ def test_word_times_cover_the_line_in_order():
 def voiced(tmp_path):
     chars = {c["id"]: c for c in [CHARS["host"], *CHARS["guests"]]}
     lines = [{"speaker": s, "text": t} for s, t in [
-        ("host", "Welcome to the show, this episode is sponsored by ExampleMarkets."),
+        ("host", "Before we go on, this episode is sponsored by ExampleMarkets and they are paying us to show it."),
         ("g1", "Sponsored? I came for the snacks."),
         ("host", "ExampleMarkets lets you trade on events and you can exit any time, which is a very long sentence "
                  "on purpose so that the shot list has to cut away to a wide shot halfway through it."),

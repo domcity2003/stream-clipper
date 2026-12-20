@@ -18,6 +18,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from ..config import CAPTION_FONT
 from ..voice import envelope
+from .encode import video_encoder_args
 from .captions import CaptionTrack, Overlay, blend, hook_banner, _to_bgra
 
 log = logging.getLogger(__name__)
@@ -30,15 +31,6 @@ def _font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
         return ImageFont.truetype(CAPTION_FONT, size)
     except OSError:
         return ImageFont.load_default(size)
-
-
-@lru_cache(maxsize=1)
-def _encoder() -> list[str]:
-    """Hardware H.264 on a Mac (what the rest of the repo uses), software x264 everywhere else."""
-    out = subprocess.run(["ffmpeg", "-hide_banner", "-encoders"], capture_output=True, text=True).stdout
-    if "h264_videotoolbox" in out:
-        return ["-c:v", "h264_videotoolbox", "-b:v", "9M", "-profile:v", "high"]
-    return ["-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-profile:v", "high"]
 
 
 def _rgb(hex_color: str) -> tuple[int, int, int]:
@@ -136,7 +128,7 @@ def render_scene(scene: dict, out_path: Path) -> dict:
     enc = subprocess.Popen(
         ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(fps),
          "-i", "-", "-i", str(wav), "-map", "0:v", "-map", "1:a", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
-         *_encoder(), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
+         *video_encoder_args(), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
          "-movflags", "+faststart", "-shortest", str(tmp)],
         stdin=subprocess.PIPE)
     speaking = scene["timeline"]["lines"]

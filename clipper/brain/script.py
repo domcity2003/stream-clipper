@@ -40,7 +40,9 @@ class Script(BaseModel):
 SYSTEM = ("You write funny, fast two-to-four-dog podcast scenes for short vertical video. "
           "The humor comes from character, never from claims about money.")
 
-PROMPT = """Write one episode (35-50 seconds spoken, 90-130 words total) of the dog podcast "{show}".
+PROMPT = """Write a 35-50 second (90-130 words) moment from the dog podcast "{show}". It must look like a clip cut out of the
+middle of a longer episode: start mid-conversation (no welcome, no intro, no "today on the show"), and end on a
+punchline or a "check it out yourself", not a sign-off. Don't say the show's name; say the host's name only if natural.
 
 Sponsor: {brand}
 What to say about it (work in two of these, naturally):
@@ -51,7 +53,7 @@ Cast (use these exact ids as `speaker`):
 {cast}
 
 Rules:
-- The host opens with the hook and closes the episode. Guests react in their own personality.
+- The host carries the sponsor read and the last line. Guests react in their own personality; a guest may speak first.
 - Sponsor read, in the style of a podcast host showing off a product he was paid to show but still agreed to show:
   1. The host says plainly, out loud, that this is a paid sponsorship ("{brand} is sponsoring this episode, they're paying
      us to show it"), and why he agreed (one honest reason he finds it interesting).
@@ -87,8 +89,8 @@ def check(script: Script, cast_ids: set[str], banned: list[str], brand: str) -> 
             problems.append(f"unknown speaker '{line.speaker}'")
         if len(line.text.split()) > MAX_LINE_WORDS:
             problems.append(f"a line is longer than {MAX_LINE_WORDS} words")
-    if script.lines and script.lines[0].speaker != "host":
-        problems.append("the host must speak first")
+    if not any(line.speaker == "host" for line in script.lines):
+        problems.append("the host never speaks")
     if hits := banned_hits(text, banned):
         problems.append(f"banned words: {', '.join(sorted(set(hits)))}")
     low = text.lower()
@@ -132,16 +134,16 @@ def fallback(brand: str, points: list[str], topic: str, cast: list[dict], show: 
     p1 = points[0] if points else f"{brand} is worth a look"
     p2 = points[1] if len(points) > 1 else p1
     lines = [
-        ("host", f"Welcome to {show}. Today: {topic or brand}. Straight up, {brand} is sponsoring this episode, "
-                 f"they're paying us to show it."),
-        (g1["id"], f"Paying you? So why are we talking about {brand}?"),
-        ("host", f"Because I looked at it first and it's interesting. {p1}."),
-        (g1["id"], "Okay. But what's the catch?"),
-        ("host", f"Fair question. It's trading, so there's real risk, and it's not for everyone. On the plus side: {p2}."),
-        (g2["id"], "So useful, with a downside. I can respect that."),
+        (g1["id"], "Wait, before we go on. Who's paying for all of this?"),
+        ("host", f"{brand}. They're sponsoring this episode, paying us to show it, and I agreed because I looked at it first."),
+        (g1["id"], "Fine. What does it actually do?"),
+        ("host", f"{p1}."),
+        (g1["id"], "Okay. What's the catch?"),
+        ("host", f"It's trading, so there's real risk, and it's not for everyone. On the plus side: {p2}."),
+        (g2["id"], "Useful, with a downside. I can respect that."),
         ("host", f"Check {brand} out yourself and decide. Don't just take a dog's word for it."),
     ]
-    return Script(title=f"{topic or brand} with the dogs"[:60], hook=f"Dogs explain {brand}"[:60],
+    return Script(title=f"{topic or brand} with the dogs"[:60], hook="Who's paying for this?",
                   lines=[ScriptLine(speaker=s, text=t) for s, t in lines])
 
 
