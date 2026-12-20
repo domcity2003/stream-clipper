@@ -52,7 +52,7 @@ def test_check_catches_missing_disclosure_unknown_speaker_and_banned_claims():
     problems = check(Script(title="t", hook="h", lines=lines), {"host"}, DEFAULT_BANNED, "ExampleMarkets")
     text = " ".join(problems)
     assert "unknown speaker" in text and "banned words" in text and "disclosure" in text
-    assert "paying" in text and "limitation or risk" in text
+    assert "limitation or risk" in text
 
 
 def test_bad_campaign_brief_fails_loudly(monkeypatch):

@@ -54,10 +54,25 @@ def build_shots(timeline: dict, cast_ids: list[str], rng: random.Random | None =
     return [{**s, "start": round(s["start"], 3), "end": round(s["end"], 3)} for s in shots if s["end"] > s["start"]]
 
 
+def place_broll(timeline: dict, cards: list[dict]) -> list[dict]:
+    """Cards say which line they appear in: {"line": 0, "offset": 0.4, "dur": 2.6, ...card fields}."""
+    out = []
+    for c in cards:
+        ln = timeline["lines"][c["line"]]
+        start = ln["start"] + c.get("offset", 0.0)
+        end = min(start + c.get("dur", 2.5), timeline["duration"])
+        out.append({**{k: v for k, v in c.items() if k not in ("line", "offset", "dur")},
+                    "start": round(start, 3), "end": round(end, 3)})
+    return out
+
+
 def build_scene(timeline: dict, cast: list[dict], hook: str, disclosure: str, audio: str,
-                rng: random.Random | None = None) -> dict:
+                rng: random.Random | None = None, broll: list[dict] | None = None, tag: str | None = None) -> dict:
     ids = [c["id"] for c in cast]
-    return {"fps": FPS, "size": list(SIZE), "duration": timeline["duration"], "audio": audio, "hook": hook,
+    extra = {"broll": place_broll(timeline, broll)} if broll else {}
+    if tag is not None:
+        extra["tag"] = tag
+    return {**extra, "fps": FPS, "size": list(SIZE), "duration": timeline["duration"], "audio": audio, "hook": hook,
             "disclosure": disclosure, "cast": cast, "timeline": timeline, "shots": build_shots(timeline, ids, rng)}
 
 

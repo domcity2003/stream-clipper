@@ -18,6 +18,7 @@ import cv2
 import numpy as np
 
 from ..voice import envelope
+from . import broll as broll_mod
 from .captions import CaptionTrack, blend, hook_banner
 from .encode import video_encoder_args
 from .puppet import _text_overlay
@@ -49,8 +50,12 @@ def _window(crop: list[float], zoom: float) -> tuple[float, float, float, float]
     return cx - w / zoom / 2, cy - h / zoom / 2, w / zoom, h / zoom
 
 
-def _view(img: np.ndarray, crop: list[float], zoom: float) -> np.ndarray:
+def _view(img: np.ndarray, crop: list[float], zoom: float, t: float = 0.0) -> np.ndarray:
+    # handheld-camera feel: slow breathing zoom and a few pixels of sway (not real animation)
+    zoom *= 1.0 + 0.004 * np.sin(2 * np.pi * t / 3.1)
     x, y, w, h = _window(crop, zoom)
+    x += 5 * np.sin(2 * np.pi * t / 4.3) * w / W
+    y += 4 * np.sin(2 * np.pi * t / 3.7 + 1.0) * h / H
     m = np.array([[W / w, 0, -x * W / w], [0, H / h, -y * H / h]], np.float32)
     return cv2.warpAffine(img, m, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
 
@@ -70,7 +75,8 @@ def render_scene(scene: dict, out_path: Path) -> dict:
     words = [w for line in scene["timeline"]["lines"] for w in line["words"]]
     captions = CaptionTrack(words, W, int(H * 0.72))
     hook = hook_banner(scene["hook"], W, int(H * 0.065)) if scene.get("hook") else None
-    disclosure = _text_overlay(scene["disclosure"], 32, int(H * 0.93)) if scene.get("disclosure") else None
+    tag = scene.get("tag", scene.get("disclosure"))
+    disclosure = _text_overlay(tag, 30, int(H * 0.935)) if tag else None
     lines = scene["timeline"]["lines"]
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -91,11 +97,18 @@ def render_scene(scene: dict, out_path: Path) -> dict:
             frame_src = _jaw_drop(master, cast[talker]["stills"]["mouth"], amp * cast[talker]["stills"]["mouth"][4])
         progress = (t - shot["start"]) / max(shot["end"] - shot["start"], 0.1)
         if shot["type"] == "wide":
-            frame = _view(frame_src, wide, 1.0 + 0.03 * progress)
+            frame = _view(frame_src, wide, 1.0 + 0.03 * progress, t)
         else:
             focus = shot["focus"]
             pulse = PULSE * amp if focus == talker else 0.0
-            frame = _view(frame_src, cast[focus]["stills"]["crop"], 1.0 + PUSH * progress + pulse)
+            frame = _view(frame_src, cast[focus]["stills"]["crop"], 1.0 + PUSH * progress + pulse, t)
+        live = broll_mod.active(scene, t)
+        if live:
+            spec, bp = live
+            ramp = min(1.0, (t - spec["start"]) / 0.2, (spec["end"] - t) / 0.2)
+            frame = (frame.astype(np.float32) * (1 - 0.72 * ramp)).astype(np.uint8)
+            if ramp > 0.3:
+                blend(frame, broll_mod.card(spec, bp))
         if hook and t < 3.0:
             blend(frame, hook)
         if disclosure:

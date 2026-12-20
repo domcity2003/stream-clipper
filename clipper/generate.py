@@ -35,7 +35,8 @@ def _recent_guest_ids(campaign_id: str, n: int = 6) -> list[str]:
 
 def make_episode(campaign_id: str, topic: str = "", n_guests: int | None = None, seed: int | None = None,
                  voice_backend: str | None = None, renderer: str = "puppet", script_only: bool = False,
-                 script: Script | None = None, cast_ids: list[str] | None = None, wav_dir: str | None = None):
+                 script: Script | None = None, cast_ids: list[str] | None = None, wav_dir: str | None = None,
+                 broll: list[dict] | None = None):
     """Returns the Script when `script_only`, else the new clip id.
 
     A hand-written `script` (with `cast_ids` = host + guests) skips the writer. `wav_dir` holds one pre-made audio
@@ -82,7 +83,8 @@ def make_episode(campaign_id: str, topic: str = "", n_guests: int | None = None,
                 ln["wav"] = str(f)
         timeline = synthesize(lines, {c["id"]: c for c in cast}, ep_dir / "voice.wav", voice_backend or TTS_BACKEND)
         disclosure = camp.get("brief", {}).get("disclosure", "")
-        scene = scene_mod.build_scene(timeline, cast, script.hook, disclosure, str(ep_dir / "voice.wav"), rng)
+        scene = scene_mod.build_scene(timeline, cast, script.hook, disclosure, str(ep_dir / "voice.wav"), rng,
+                                    broll=broll, tag=camp.get("brief", {}).get("tag"))
         if chars.get("master"):
             scene["master"] = str(Path(chars["master"]) if Path(chars["master"]).is_absolute() else ROOT / chars["master"])
         scene_mod.save(scene, ep_dir / "scene.json")
