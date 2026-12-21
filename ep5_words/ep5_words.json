@@ -1,0 +1,301 @@
+{
+ "shot1": [
+  {
+   "word": "My",
+   "start": 0.0,
+   "end": 0.32
+  },
+  {
+   "word": "ex",
+   "start": 0.32,
+   "end": 0.6
+  },
+  {
+   "word": "is",
+   "start": 0.6,
+   "end": 0.76
+  },
+  {
+   "word": "trading",
+   "start": 0.76,
+   "end": 1.04
+  },
+  {
+   "word": "the",
+   "start": 1.04,
+   "end": 1.18
+  },
+  {
+   "word": "Anthropic",
+   "start": 1.18,
+   "end": 1.64
+  },
+  {
+   "word": "IPO",
+   "start": 1.64,
+   "end": 1.98
+  },
+  {
+   "word": "now.",
+   "start": 1.98,
+   "end": 2.3
+  },
+  {
+   "word": "She",
+   "start": 2.54,
+   "end": 2.62
+  },
+  {
+   "word": "still",
+   "start": 2.62,
+   "end": 2.84
+  },
+  {
+   "word": "has",
+   "start": 2.84,
+   "end": 3.02
+  },
+  {
+   "word": "my",
+   "start": 3.02,
+   "end": 3.18
+  },
+  {
+   "word": "hoodie.",
+   "start": 3.18,
+   "end": 3.42
+  },
+  {
+   "word": "She",
+   "start": 4.06,
+   "end": 4.34
+  },
+  {
+   "word": "got",
+   "start": 4.34,
+   "end": 4.56
+  },
+  {
+   "word": "the",
+   "start": 4.56,
+   "end": 4.74
+  },
+  {
+   "word": "hoodie",
+   "start": 4.74,
+   "end": 5.04
+  },
+  {
+   "word": "and",
+   "start": 5.04,
+   "end": 5.42
+  },
+  {
+   "word": "the",
+   "start": 5.42,
+   "end": 5.56
+  },
+  {
+   "word": "market.",
+   "start": 5.56,
+   "end": 5.9
+  },
+  {
+   "word": "You",
+   "start": 6.14,
+   "end": 6.24
+  },
+  {
+   "word": "got",
+   "start": 6.24,
+   "end": 6.42
+  },
+  {
+   "word": "a",
+   "start": 6.42,
+   "end": 6.5
+  },
+  {
+   "word": "group",
+   "start": 6.5,
+   "end": 6.72
+  },
+  {
+   "word": "chat.",
+   "start": 6.72,
+   "end": 7.06
+  }
+ ],
+ "shot1_text": "My ex is trading the Anthropic IPO now. She still has my hoodie. She got the hoodie and the market. You got a group chat.",
+ "shot2": [
+  {
+   "word": "what",
+   "start": 0.0,
+   "end": 0.96
+  },
+  {
+   "word": "do",
+   "start": 0.96,
+   "end": 1.02
+  },
+  {
+   "word": "you",
+   "start": 1.02,
+   "end": 1.1
+  },
+  {
+   "word": "trade",
+   "start": 1.1,
+   "end": 1.38
+  },
+  {
+   "word": "on",
+   "start": 1.38,
+   "end": 1.62
+  },
+  {
+   "word": "entropy",
+   "start": 1.62,
+   "end": 2.2
+  },
+  {
+   "word": "sponsored",
+   "start": 2.2,
+   "end": 3.46
+  },
+  {
+   "word": "so",
+   "start": 3.46,
+   "end": 3.86
+  },
+  {
+   "word": "I'm",
+   "start": 3.86,
+   "end": 4.02
+  },
+  {
+   "word": "paid",
+   "start": 4.02,
+   "end": 4.22
+  },
+  {
+   "word": "to",
+   "start": 4.22,
+   "end": 4.46
+  },
+  {
+   "word": "say",
+   "start": 4.46,
+   "end": 4.64
+  },
+  {
+   "word": "it",
+   "start": 4.64,
+   "end": 4.82
+  },
+  {
+   "word": "leverage",
+   "start": 4.82,
+   "end": 5.56
+  },
+  {
+   "word": "cuts",
+   "start": 5.56,
+   "end": 5.94
+  },
+  {
+   "word": "both",
+   "start": 5.94,
+   "end": 6.22
+  },
+  {
+   "word": "ways",
+   "start": 6.22,
+   "end": 6.6
+  },
+  {
+   "word": "it'll",
+   "start": 6.6,
+   "end": 6.88
+  },
+  {
+   "word": "wipe",
+   "start": 6.88,
+   "end": 7.1
+  },
+  {
+   "word": "you",
+   "start": 7.1,
+   "end": 7.28
+  },
+  {
+   "word": "fast",
+   "start": 7.28,
+   "end": 7.66
+  }
+ ],
+ "shot2_text": "what do you trade on entropy sponsored so I'm paid to say it leverage cuts both ways it'll wipe you fast",
+ "shot3": [
+  {
+   "word": "Wipe",
+   "start": 0.84,
+   "end": 1.4
+  },
+  {
+   "word": "me",
+   "start": 1.4,
+   "end": 1.6
+  },
+  {
+   "word": "out?",
+   "start": 1.6,
+   "end": 1.88
+  },
+  {
+   "word": "My",
+   "start": 2.36,
+   "end": 2.5
+  },
+  {
+   "word": "ex",
+   "start": 2.5,
+   "end": 2.78
+  },
+  {
+   "word": "did",
+   "start": 2.78,
+   "end": 3.02
+  },
+  {
+   "word": "that",
+   "start": 3.02,
+   "end": 3.26
+  },
+  {
+   "word": "already.",
+   "start": 3.26,
+   "end": 3.62
+  },
+  {
+   "word": "Then",
+   "start": 4.66,
+   "end": 5.22
+  },
+  {
+   "word": "you've",
+   "start": 5.22,
+   "end": 5.5
+  },
+  {
+   "word": "got",
+   "start": 5.5,
+   "end": 5.64
+  },
+  {
+   "word": "experience.",
+   "start": 5.64,
+   "end": 6.28
+  }
+ ],
+ "shot3_text": "Wipe me out? My ex did that already. Then you've got experience."
+}
