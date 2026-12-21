@@ -1,0 +1,9 @@
+Google Flow test (Veo, "Frames to video" / image-to-video, 9:16, 8 seconds)
+
+Start frame: /mnt/project-files/talkin-dogs/tito-reference.png (Tito bulldog + Doberman guest)
+
+Prompt:
+Keep the exact same dogs, outfits and blue-curtain podcast studio. Handheld camera, natural podcast energy.
+The Doberman guest leans forward, gestures with one hand and says in a loud New York accent: "Bro. Tuesday the S and P closes at sixty-eight ninety-three, everybody's saying it's over!" Then the bulldog host Tito leans back laughing, points at him with his fancy-watch hand, and says in a very deep, slow, booming, raspy Southern voice: "Yeah. And now everybody on the internet's a genius." Both dogs' mouths move in sync with their words, heads and shoulders move naturally. No subtitles, no text on screen.
+
+What to check: do the mouths move on the dog faces, do the bodies move, is the face still Tito, how do the voices sound.
