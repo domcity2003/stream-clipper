@@ -33,7 +33,7 @@ def _base(h: int = CARD_H) -> tuple[Image.Image, ImageDraw.ImageDraw]:
 
 def _source(d: ImageDraw.ImageDraw, spec: dict) -> None:
     if spec.get("source"):
-        d.text((40, CARD_H - 52), f"Source: {spec['source']}", font=_font(26), fill=MUTED)
+        d.text((CARD_W - 190, CARD_H - 48), f"Source: {spec['source']}", font=_font(26), fill=MUTED)
 
 
 def _chart(spec: dict, p: float) -> Image.Image:
@@ -76,7 +76,7 @@ def _chart(spec: dict, p: float) -> Image.Image:
     if spec.get("stat") and p > 0.7:
         a = int(255 * min(1.0, (p - 0.7) / 0.15))
         f = _font(64)
-        d.text((40, CARD_H - 140), spec["stat"], font=f, fill=(*UP, a))
+        d.text((40, CARD_H - 135), spec["stat"], font=f, fill=(*UP, a))
     _source(d, spec)
     return img
 
