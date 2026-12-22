@@ -1,0 +1,333 @@
+{
+ "shot1": [
+  {
+   "word": "My",
+   "start": 0.0,
+   "end": 0.26
+  },
+  {
+   "word": "brother",
+   "start": 0.26,
+   "end": 0.52
+  },
+  {
+   "word": "-in",
+   "start": 0.52,
+   "end": 0.66
+  },
+  {
+   "word": "-law",
+   "start": 0.66,
+   "end": 0.8
+  },
+  {
+   "word": "says",
+   "start": 0.8,
+   "end": 1.0
+  },
+  {
+   "word": "open",
+   "start": 1.0,
+   "end": 1.34
+  },
+  {
+   "word": "AI",
+   "start": 1.34,
+   "end": 1.56
+  },
+  {
+   "word": "is",
+   "start": 1.56,
+   "end": 1.84
+  },
+  {
+   "word": "finished.",
+   "start": 1.84,
+   "end": 2.16
+  },
+  {
+   "word": "He",
+   "start": 2.3,
+   "end": 2.38
+  },
+  {
+   "word": "yelled",
+   "start": 2.38,
+   "end": 2.62
+  },
+  {
+   "word": "it",
+   "start": 2.62,
+   "end": 2.76
+  },
+  {
+   "word": "through",
+   "start": 2.76,
+   "end": 2.9
+  },
+  {
+   "word": "the",
+   "start": 2.9,
+   "end": 3.0
+  },
+  {
+   "word": "whole",
+   "start": 3.0,
+   "end": 3.16
+  },
+  {
+   "word": "turkey.",
+   "start": 3.16,
+   "end": 3.56
+  },
+  {
+   "word": "So",
+   "start": 4.3,
+   "end": 4.7
+  },
+  {
+   "word": "put",
+   "start": 4.7,
+   "end": 4.9
+  },
+  {
+   "word": "it",
+   "start": 4.9,
+   "end": 5.0
+  },
+  {
+   "word": "on",
+   "start": 5.0,
+   "end": 5.12
+  },
+  {
+   "word": "a",
+   "start": 5.12,
+   "end": 5.22
+  },
+  {
+   "word": "market.",
+   "start": 5.22,
+   "end": 5.56
+  },
+  {
+   "word": "Entropy",
+   "start": 5.92,
+   "end": 6.2
+  },
+  {
+   "word": "lets",
+   "start": 6.2,
+   "end": 6.46
+  },
+  {
+   "word": "you",
+   "start": 6.46,
+   "end": 6.6
+  },
+  {
+   "word": "go",
+   "start": 6.6,
+   "end": 6.74
+  },
+  {
+   "word": "long",
+   "start": 6.74,
+   "end": 7.06
+  },
+  {
+   "word": "or",
+   "start": 7.06,
+   "end": 7.24
+  },
+  {
+   "word": "short",
+   "start": 7.24,
+   "end": 7.54
+  },
+  {
+   "word": "on",
+   "start": 7.54,
+   "end": 7.76
+  },
+  {
+   "word": "it.",
+   "start": 7.76,
+   "end": 7.86
+  }
+ ],
+ "shot2": [
+  {
+   "word": "On",
+   "start": 0.0,
+   "end": 0.26
+  },
+  {
+   "word": "OpenEye,",
+   "start": 0.26,
+   "end": 0.94
+  },
+  {
+   "word": "like",
+   "start": 1.42,
+   "end": 1.62
+  },
+  {
+   "word": "the",
+   "start": 1.62,
+   "end": 1.9
+  },
+  {
+   "word": "actual",
+   "start": 1.9,
+   "end": 2.24
+  },
+  {
+   "word": "company?",
+   "start": 2.24,
+   "end": 2.76
+  },
+  {
+   "word": "OpenEye",
+   "start": 3.6,
+   "end": 4.22
+  },
+  {
+   "word": "Anthropics",
+   "start": 4.22,
+   "end": 4.84
+  },
+  {
+   "word": "SpaceX,",
+   "start": 4.84,
+   "end": 5.4
+  },
+  {
+   "word": "pick",
+   "start": 5.74,
+   "end": 5.88
+  },
+  {
+   "word": "your",
+   "start": 5.88,
+   "end": 6.08
+  },
+  {
+   "word": "side,",
+   "start": 6.08,
+   "end": 6.32
+  },
+  {
+   "word": "pick",
+   "start": 6.48,
+   "end": 6.56
+  },
+  {
+   "word": "your",
+   "start": 6.56,
+   "end": 6.72
+  },
+  {
+   "word": "multiplier,",
+   "start": 6.72,
+   "end": 7.2
+  },
+  {
+   "word": "done.",
+   "start": 7.54,
+   "end": 7.78
+  }
+ ],
+ "shot3": [
+  {
+   "word": "I'm",
+   "start": 1.1,
+   "end": 1.6
+  },
+  {
+   "word": "going",
+   "start": 1.6,
+   "end": 1.8
+  },
+  {
+   "word": "long",
+   "start": 1.8,
+   "end": 2.16
+  },
+  {
+   "word": "on",
+   "start": 2.16,
+   "end": 2.38
+  },
+  {
+   "word": "being",
+   "start": 2.38,
+   "end": 2.62
+  },
+  {
+   "word": "right",
+   "start": 2.62,
+   "end": 2.94
+  },
+  {
+   "word": "pull",
+   "start": 2.94,
+   "end": 4.34
+  },
+  {
+   "word": "up",
+   "start": 4.34,
+   "end": 4.48
+  },
+  {
+   "word": "the",
+   "start": 4.48,
+   "end": 4.62
+  },
+  {
+   "word": "open",
+   "start": 4.62,
+   "end": 4.88
+  },
+  {
+   "word": "AI",
+   "start": 4.88,
+   "end": 5.1
+  },
+  {
+   "word": "market",
+   "start": 5.1,
+   "end": 5.56
+  },
+  {
+   "word": "on",
+   "start": 5.56,
+   "end": 5.76
+  },
+  {
+   "word": "entropy",
+   "start": 5.76,
+   "end": 6.2
+  },
+  {
+   "word": "links",
+   "start": 6.2,
+   "end": 6.76
+  },
+  {
+   "word": "in",
+   "start": 6.76,
+   "end": 6.98
+  },
+  {
+   "word": "the",
+   "start": 6.98,
+   "end": 7.06
+  },
+  {
+   "word": "bio",
+   "start": 7.06,
+   "end": 7.4
+  }
+ ]
+}
